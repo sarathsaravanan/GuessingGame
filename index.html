@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guessing Game</title>
+</head>
+<body>
+  <h1>Guessing Game</h1>
+  <p>Open the page to start the guessing game. The game runs using prompt dialogs.</p>
+
+  <script>
+    let playAgain = true;
+
+    while (playAgain) {
+      const randomNumber = Math.floor(Math.random() * 10) + 1;
+      console.log(randomNumber);
+
+      let guessCount = 0;
+      let guessedCorrectly = false;
+
+      while (!guessedCorrectly) {
+        let userInput = prompt("Guess a Number between 1 and 10.");
+
+        if (userInput === null) {
+          userInput = "";
+        }
+
+        const guess = Number(userInput);
+        guessCount++;
+
+        if (!Number.isInteger(guess) || guess < 1 || guess > 10) {
+          alert("Please enter a whole number between 1 and 10.");
+          continue;
+        }
+
+        if (guess > randomNumber) {
+          alert("Your guess was too high, guess again.");
+        } else if (guess < randomNumber) {
+          alert("Your guess was too low, guess again.");
+        } else {
+          alert("You guessed it in " + guessCount + " guesses!");
+          guessedCorrectly = true;
+        }
+      }
+
+      playAgain = confirm("Play again?");
+    }
+  </script>
+</body>
+</html>
